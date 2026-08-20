@@ -1,0 +1,457 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#E9E6DF; --paper2:#F3F1EC; --ink:#191C20; --ink2:#4C555E;
+  --rule:#C9C4B8; --rule2:#DAD6CC;
+  --oxide:#B4472C; --teal:#17605E; --blue:#3C5A8A; --plum:#7A3B5C; --ochre:#C0851A;
+  --signal:#E0A11B; --slate:#68727C;
+  --f-disp:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Public Sans','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+}
+*{box-sizing:border-box}
+#ee{background:var(--paper);color:var(--ink);font-family:var(--f-body);
+  padding:0 0 56px;margin:0;line-height:1.5;-webkit-font-smoothing:antialiased}
+#ee .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---------- masthead ---------- */
+#ee .mast{border-bottom:2px solid var(--ink);padding:34px 0 16px;margin-bottom:0}
+#ee .eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink2);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+#ee .eyebrow b{color:var(--oxide);font-weight:600}
+#ee h1{font-family:var(--f-disp);font-weight:800;font-size:clamp(30px,5.4vw,58px);
+  line-height:.98;letter-spacing:-.022em;margin:14px 0 0;max-width:16ch}
+#ee h1 em{font-style:normal;color:var(--oxide)}
+#ee .dek{font-size:15.5px;color:var(--ink2);max-width:62ch;margin:14px 0 4px}
+
+/* ---------- zip switch ---------- */
+#ee .switch{position:sticky;top:0;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--rule);padding:11px 0;margin-bottom:34px}
+#ee .switch .wrap{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#ee .swlab{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink2);margin-right:3px}
+#ee button.zip{font-family:var(--f-mono);font-size:12.5px;font-weight:500;letter-spacing:.02em;
+  background:transparent;border:1px solid var(--rule);color:var(--ink2);
+  padding:6px 13px;border-radius:2px;cursor:pointer;transition:.14s}
+#ee button.zip:hover{border-color:var(--ink2);color:var(--ink)}
+#ee button.zip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+#ee button.zip:focus-visible{outline:2px solid var(--oxide);outline-offset:2px}
+#ee .zipname{font-family:var(--f-body);font-size:12.5px;color:var(--ink2);margin-left:auto;font-weight:500}
+
+/* ---------- sections ---------- */
+#ee section{margin-bottom:52px}
+#ee .shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);
+  padding-bottom:7px;margin-bottom:6px;flex-wrap:wrap}
+#ee .snum{font-family:var(--f-mono);font-size:11px;font-weight:600;color:var(--oxide);letter-spacing:.1em}
+#ee h2{font-family:var(--f-disp);font-weight:700;font-size:clamp(19px,2.5vw,25px);
+  letter-spacing:-.012em;margin:0}
+#ee .snote{font-size:13.5px;color:var(--ink2);margin:11px 0 20px;max-width:74ch}
+
+/* ---------- cards / charts ---------- */
+#ee .card{background:var(--paper2);border:1px solid var(--rule2);border-radius:3px;padding:18px 18px 12px}
+#ee .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:16px}
+#ee .ctitle{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:2px}
+#ee .csub{font-size:12.5px;color:var(--ink2);margin-bottom:14px}
+#ee svg{display:block;width:100%;height:auto;overflow:visible}
+#ee .ax{font-family:var(--f-mono);font-size:10px;fill:var(--ink2)}
+#ee .axb{font-family:var(--f-mono);font-size:10.5px;fill:var(--ink);font-weight:500}
+#ee .gl{stroke:var(--rule2);stroke-width:1}
+#ee .zl{stroke:var(--ink);stroke-width:1.2}
+
+/* ---------- legend ---------- */
+#ee .leg{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:13px;padding-top:11px;border-top:1px solid var(--rule2)}
+#ee .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:default}
+#ee .sw{width:11px;height:11px;border-radius:1px;flex:none}
+
+/* ---------- small toggles ---------- */
+#ee .tog{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+#ee .tog button{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;background:transparent;
+  border:0;color:var(--ink2);padding:5px 11px;cursor:pointer;transition:.14s}
+#ee .tog button[aria-pressed="true"]{background:var(--ink);color:var(--paper2)}
+#ee .tog button:focus-visible{outline:2px solid var(--oxide);outline-offset:-2px}
+
+/* ---------- signature: equity ---------- */
+#ee .eqbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+#ee .verdict{background:var(--ink);color:var(--paper2);padding:22px 24px;border-radius:3px;margin-bottom:18px}
+#ee .vnum{font-family:var(--f-disp);font-weight:800;font-size:clamp(34px,6vw,62px);line-height:1;
+  letter-spacing:-.03em;transition:.3s}
+#ee .vlab{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  opacity:.62;margin-bottom:9px}
+#ee .vtxt{font-size:14px;opacity:.9;max-width:60ch;margin-top:12px;line-height:1.6}
+#ee .vtxt b{color:var(--signal);font-weight:600}
+#ee .eqgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ---------- table ---------- */
+#ee table{width:100%;border-collapse:collapse;font-size:13px}
+#ee th{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink2);text-align:right;padding:0 0 8px;border-bottom:1px solid var(--ink);font-weight:500}
+#ee th:first-child{text-align:left}
+#ee td{padding:7px 0;border-bottom:1px solid var(--rule2);text-align:right;font-family:var(--f-mono);font-size:12px}
+#ee td:first-child{text-align:left;font-family:var(--f-body);font-size:13px}
+#ee .pos{color:var(--oxide);font-weight:500}
+#ee .neg{color:var(--teal);font-weight:500}
+
+/* ---------- caveats ---------- */
+#ee .cav{border-left:3px solid var(--signal);padding:2px 0 2px 18px;margin-top:8px}
+#ee .cav h3{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink);margin:0 0 9px;font-weight:600}
+#ee .cav p{font-size:13.5px;color:var(--ink2);margin:0 0 11px;max-width:82ch}
+#ee .cav p:last-child{margin-bottom:0}
+#ee .cav b{color:var(--ink);font-weight:600}
+#ee .foot{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px;
+  font-family:var(--f-mono);font-size:10.5px;color:var(--ink2);letter-spacing:.03em;line-height:1.9}
+
+@media (max-width:860px){
+  #ee .grid2,#ee .eqgrid{grid-template-columns:1fr}
+  #ee .zipname{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #ee *{transition:none!important;animation:none!important}
+}
+</style>
+
+<div id="ee">
+  <div class="wrap mast">
+    <div class="eyebrow">
+      <span>Houston 311 · Service Request Extract</span>
+      <span>Records <b id="recCount">—</b></span>
+      <span>2021 – 2026 YTD</span>
+    </div>
+    <h1>The East End calls. <em>Who answers, and how fast?</em></h1>
+    <p class="dek">Six years of 311 service requests across four East End ZIP codes — what residents
+    report, how that has shifted, and whether wealthier parts of Houston get their problems closed sooner.</p>
+  </div>
+
+  <div class="switch">
+    <div class="wrap">
+      <span class="swlab">ZIP</span>
+      <button class="zip" data-zip="ALL" aria-pressed="true">All four</button>
+      <button class="zip" data-zip="77003" aria-pressed="false">77003</button>
+      <button class="zip" data-zip="77011" aria-pressed="false">77011</button>
+      <button class="zip" data-zip="77012" aria-pressed="false">77012</button>
+      <button class="zip" data-zip="77023" aria-pressed="false">77023</button>
+      <span class="zipname" id="zipName">Second Ward · Magnolia Park · Harrisburg · Eastwood</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <section>
+      <div class="shead"><span class="snum">01</span><h2>Volume and the five biggest complaints</h2></div>
+      <p class="snote">Requests climbed steadily through 2024, then fell. The 2026 column covers
+      January 1 to August 20 only — it is a partial year, drawn in outline.</p>
+      <div class="grid2">
+        <div class="card">
+          <div class="ctitle">Total requests</div>
+          <div class="csub" id="volSub">All four ZIPs, by year</div>
+          <svg id="volChart" viewBox="0 0 380 300" role="img" aria-label="Total service requests by year"></svg>
+        </div>
+        <div class="card">
+          <div class="ctitle">Top five case types</div>
+          <div class="csub">Annual count. These five stayed in the catalogue all six years.</div>
+          <svg id="trendChart" viewBox="0 0 560 300" role="img" aria-label="Trend of top five case types"></svg>
+          <div class="leg" id="trendLeg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shead"><span class="snum">02</span><h2>What the mix looks like each year</h2>
+        <span class="tog" id="modeTog" style="margin-left:auto">
+          <button data-mode="pct" aria-pressed="true">Share</button>
+          <button data-mode="cnt" aria-pressed="false">Count</button>
+        </span>
+      </div>
+      <p class="snote">Twelve most common types, everything else pooled. Watch 2026: three categories
+      were retired in mid-2025 and their volume moved elsewhere, which is a records change rather than
+      a change on the ground.</p>
+      <div class="card">
+        <svg id="compChart" viewBox="0 0 900 340" role="img" aria-label="Case type composition by year"></svg>
+        <div class="leg" id="compLeg"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shead"><span class="snum">03</span><h2>Does money buy a faster fix?</h2>
+        <span class="tog" id="eqTog" style="margin-left:auto">
+          <button data-eq="crude" aria-pressed="true">Raw</button>
+          <button data-eq="std" aria-pressed="false">Like-for-like</button>
+        </span>
+      </div>
+      <p class="snote">Four East End ZIPs against five of Houston's wealthiest — 77005 West University,
+      77019 River Oaks, 77024 Memorial, 77027 Highland Village, 77056 Galleria. Median days from
+      opening a case to closing it, 2021 to 2026.</p>
+
+      <div class="verdict">
+        <div class="vlab" id="vLab">Raw median · all case types pooled</div>
+        <div class="vnum" id="vNum">—</div>
+        <div class="vtxt" id="vTxt">—</div>
+      </div>
+
+      <div class="eqgrid">
+        <div class="card">
+          <div class="ctitle">By ZIP</div>
+          <div class="csub" id="zipSub">Median days to close</div>
+          <svg id="dumb" viewBox="0 0 440 330" role="img" aria-label="Median days to close by ZIP"></svg>
+        </div>
+        <div class="card">
+          <div class="ctitle">Where the gap actually is</div>
+          <div class="csub">Difference in median days, same case type. Red = East End waits longer.</div>
+          <svg id="diverge" viewBox="0 0 440 330" role="img" aria-label="Difference in resolution days by case type"></svg>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="ctitle">Case type detail</div>
+        <div class="csub">Types with at least 200 closed cases in both areas, ranked by East End disadvantage.</div>
+        <div style="overflow-x:auto">
+          <table id="typeTable">
+            <thead><tr><th>Case type</th><th>East End</th><th>Affluent</th><th>Diff</th><th>Ratio</th><th>Cases</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shead"><span class="snum">04</span><h2>Read this before you quote any of it</h2></div>
+      <div class="cav">
+        <h3>Three things that will trip you up</h3>
+        <p><b>The catalogue changed mid-2025.</b> "Nuisance On Property" went from 10,343 citywide
+        requests in 2025 to zero in 2026; "SWM Escalation" from 15,977 to one. Those cases did not stop
+        happening — they were folded into other categories, mostly "Weeds/Trash/Stagnant Water on
+        Property," which appears to explode by 271%. Any year-over-year claim spanning June 2025 needs
+        this caveat.</p>
+        <p><b>Counts measure reporting, not conditions.</b> A ZIP that calls more may have more problems,
+        or more residents who know the system works. 68% of East End requests arrive by phone versus
+        17% through the web portal, so the channel mix differs by neighbourhood too. None of these
+        figures are adjusted for population.</p>
+        <p><b>The raw speed gap is mostly composition.</b> The East End files far more slow-moving
+        nuisance and dumping cases; the wealthy ZIPs file more water leaks and signal faults, which close
+        in hours. Comparing pooled medians compares caseloads, not service. The like-for-like view holds
+        case type constant and is the honest comparison.</p>
+      </div>
+      <div class="foot">
+        Source · City of Houston 311 public data extracts, 311.houstontx.gov/servicerequestdata.html<br>
+        Extract timestamp 2026-08-20 09:07 · 2,330,401 records parsed, 220,278 in the nine ZIPs shown<br>
+        Medians exclude cases still open at extract (2.6–2.9% by area) and any with a closing date before opening.
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+const D = {"meta": {"extract": "2026-08-20 09:07", "partialYear": 2026, "partialThrough": "Aug 20", "east": ["77003", "77011", "77012", "77023"], "aff": ["77005", "77019", "77024", "77027", "77056"], "top5": ["Missed Garbage Pickup", "Water Leak", "Missed Recycling Pickup", "Sewer Wastewater", "Parking Violation"]}, "totals": {"77003": {"2021": 4307, "2022": 3889, "2023": 4331, "2024": 5796, "2025": 5504, "2026": 3164}, "77011": {"2021": 4944, "2022": 5383, "2023": 5289, "2024": 6458, "2025": 6295, "2026": 3164}, "77012": {"2021": 3020, "2022": 3320, "2023": 3546, "2024": 3789, "2025": 3854, "2026": 2138}, "77023": {"2021": 5996, "2022": 6330, "2023": 6842, "2024": 9322, "2025": 8152, "2026": 4579}, "ALL": {"2021": 18267, "2022": 18922, "2023": 20008, "2024": 25365, "2025": 23805, "2026": 13045}}, "top5Trend": {"77003": [{"year": 2021, "Missed Garbage Pickup": 257, "Water Leak": 411, "Missed Recycling Pickup": 192, "Sewer Wastewater": 214, "Parking Violation": 104}, {"year": 2022, "Missed Garbage Pickup": 252, "Water Leak": 428, "Missed Recycling Pickup": 297, "Sewer Wastewater": 160, "Parking Violation": 259}, {"year": 2023, "Missed Garbage Pickup": 275, "Water Leak": 462, "Missed Recycling Pickup": 245, "Sewer Wastewater": 231, "Parking Violation": 244}, {"year": 2024, "Missed Garbage Pickup": 348, "Water Leak": 619, "Missed Recycling Pickup": 282, "Sewer Wastewater": 225, "Parking Violation": 283}, {"year": 2025, "Missed Garbage Pickup": 335, "Water Leak": 719, "Missed Recycling Pickup": 437, "Sewer Wastewater": 208, "Parking Violation": 337}, {"year": 2026, "Missed Garbage Pickup": 230, "Water Leak": 343, "Missed Recycling Pickup": 93, "Sewer Wastewater": 114, "Parking Violation": 306}], "77011": [{"year": 2021, "Missed Garbage Pickup": 456, "Water Leak": 422, "Missed Recycling Pickup": 160, "Sewer Wastewater": 274, "Parking Violation": 148}, {"year": 2022, "Missed Garbage Pickup": 876, "Water Leak": 497, "Missed Recycling Pickup": 343, "Sewer Wastewater": 246, "Parking Violation": 172}, {"year": 2023, "Missed Garbage Pickup": 690, "Water Leak": 566, "Missed Recycling Pickup": 295, "Sewer Wastewater": 277, "Parking Violation": 228}, {"year": 2024, "Missed Garbage Pickup": 729, "Water Leak": 610, "Missed Recycling Pickup": 303, "Sewer Wastewater": 250, "Parking Violation": 208}, {"year": 2025, "Missed Garbage Pickup": 939, "Water Leak": 458, "Missed Recycling Pickup": 478, "Sewer Wastewater": 264, "Parking Violation": 218}, {"year": 2026, "Missed Garbage Pickup": 436, "Water Leak": 278, "Missed Recycling Pickup": 117, "Sewer Wastewater": 149, "Parking Violation": 98}], "77012": [{"year": 2021, "Missed Garbage Pickup": 347, "Water Leak": 200, "Missed Recycling Pickup": 119, "Sewer Wastewater": 250, "Parking Violation": 40}, {"year": 2022, "Missed Garbage Pickup": 495, "Water Leak": 276, "Missed Recycling Pickup": 250, "Sewer Wastewater": 273, "Parking Violation": 92}, {"year": 2023, "Missed Garbage Pickup": 447, "Water Leak": 371, "Missed Recycling Pickup": 299, "Sewer Wastewater": 251, "Parking Violation": 76}, {"year": 2024, "Missed Garbage Pickup": 555, "Water Leak": 289, "Missed Recycling Pickup": 196, "Sewer Wastewater": 179, "Parking Violation": 87}, {"year": 2025, "Missed Garbage Pickup": 606, "Water Leak": 248, "Missed Recycling Pickup": 287, "Sewer Wastewater": 216, "Parking Violation": 99}, {"year": 2026, "Missed Garbage Pickup": 266, "Water Leak": 172, "Missed Recycling Pickup": 77, "Sewer Wastewater": 131, "Parking Violation": 98}], "77023": [{"year": 2021, "Missed Garbage Pickup": 443, "Water Leak": 495, "Missed Recycling Pickup": 360, "Sewer Wastewater": 433, "Parking Violation": 154}, {"year": 2022, "Missed Garbage Pickup": 595, "Water Leak": 644, "Missed Recycling Pickup": 460, "Sewer Wastewater": 369, "Parking Violation": 302}, {"year": 2023, "Missed Garbage Pickup": 726, "Water Leak": 838, "Missed Recycling Pickup": 311, "Sewer Wastewater": 371, "Parking Violation": 287}, {"year": 2024, "Missed Garbage Pickup": 869, "Water Leak": 834, "Missed Recycling Pickup": 372, "Sewer Wastewater": 346, "Parking Violation": 399}, {"year": 2025, "Missed Garbage Pickup": 856, "Water Leak": 743, "Missed Recycling Pickup": 840, "Sewer Wastewater": 337, "Parking Violation": 506}, {"year": 2026, "Missed Garbage Pickup": 455, "Water Leak": 382, "Missed Recycling Pickup": 272, "Sewer Wastewater": 235, "Parking Violation": 329}], "ALL": [{"year": 2021, "Missed Garbage Pickup": 1503, "Water Leak": 1528, "Missed Recycling Pickup": 831, "Sewer Wastewater": 1171, "Parking Violation": 446}, {"year": 2022, "Missed Garbage Pickup": 2218, "Water Leak": 1845, "Missed Recycling Pickup": 1350, "Sewer Wastewater": 1048, "Parking Violation": 825}, {"year": 2023, "Missed Garbage Pickup": 2138, "Water Leak": 2237, "Missed Recycling Pickup": 1150, "Sewer Wastewater": 1130, "Parking Violation": 835}, {"year": 2024, "Missed Garbage Pickup": 2501, "Water Leak": 2352, "Missed Recycling Pickup": 1153, "Sewer Wastewater": 1000, "Parking Violation": 977}, {"year": 2025, "Missed Garbage Pickup": 2736, "Water Leak": 2168, "Missed Recycling Pickup": 2042, "Sewer Wastewater": 1025, "Parking Violation": 1160}, {"year": 2026, "Missed Garbage Pickup": 1387, "Water Leak": 1175, "Missed Recycling Pickup": 559, "Sewer Wastewater": 629, "Parking Violation": 831}]}, "composition": {"77003": [{"year": 2021, "Total": 4307, "Missed Garbage Pickup": 257, "Water Leak": 411, "Missed Recycling Pickup": 192, "Sewer Wastewater": 214, "Traffic Signal Maintenance": 445, "Parking Violation": 104, "Nuisance On Property": 235, "Water Service": 216, "Missed Heavy Trash Pickup": 91, "Container Replacement": 12, "Street Condition": 120, "Traffic Signs": 201, "Other": 1809}, {"year": 2022, "Total": 3889, "Missed Garbage Pickup": 252, "Water Leak": 428, "Missed Recycling Pickup": 297, "Sewer Wastewater": 160, "Traffic Signal Maintenance": 386, "Parking Violation": 259, "Nuisance On Property": 189, "Water Service": 161, "Missed Heavy Trash Pickup": 52, "Container Replacement": 51, "Street Condition": 118, "Traffic Signs": 180, "Other": 1356}, {"year": 2023, "Total": 4331, "Missed Garbage Pickup": 275, "Water Leak": 462, "Missed Recycling Pickup": 245, "Sewer Wastewater": 231, "Traffic Signal Maintenance": 313, "Parking Violation": 244, "Nuisance On Property": 234, "Water Service": 179, "Missed Heavy Trash Pickup": 54, "Container Replacement": 63, "Street Condition": 189, "Traffic Signs": 169, "Other": 1673}, {"year": 2024, "Total": 5796, "Missed Garbage Pickup": 348, "Water Leak": 619, "Missed Recycling Pickup": 282, "Sewer Wastewater": 225, "Traffic Signal Maintenance": 502, "Parking Violation": 283, "Nuisance On Property": 290, "Water Service": 283, "Missed Heavy Trash Pickup": 124, "Container Replacement": 110, "Street Condition": 179, "Traffic Signs": 303, "Other": 2248}, {"year": 2025, "Total": 5504, "Missed Garbage Pickup": 335, "Water Leak": 719, "Missed Recycling Pickup": 437, "Sewer Wastewater": 208, "Traffic Signal Maintenance": 329, "Parking Violation": 337, "Nuisance On Property": 91, "Water Service": 321, "Missed Heavy Trash Pickup": 100, "Container Replacement": 103, "Street Condition": 221, "Traffic Signs": 209, "Other": 2094}, {"year": 2026, "Total": 3164, "Missed Garbage Pickup": 230, "Water Leak": 343, "Missed Recycling Pickup": 93, "Sewer Wastewater": 114, "Traffic Signal Maintenance": 173, "Parking Violation": 306, "Nuisance On Property": 0, "Water Service": 199, "Missed Heavy Trash Pickup": 45, "Container Replacement": 64, "Street Condition": 128, "Traffic Signs": 124, "Other": 1345}], "77011": [{"year": 2021, "Total": 4944, "Missed Garbage Pickup": 456, "Water Leak": 422, "Missed Recycling Pickup": 160, "Sewer Wastewater": 274, "Traffic Signal Maintenance": 187, "Parking Violation": 148, "Nuisance On Property": 277, "Water Service": 130, "Missed Heavy Trash Pickup": 248, "Container Replacement": 81, "Street Condition": 92, "Traffic Signs": 112, "Other": 2357}, {"year": 2022, "Total": 5383, "Missed Garbage Pickup": 876, "Water Leak": 497, "Missed Recycling Pickup": 343, "Sewer Wastewater": 246, "Traffic Signal Maintenance": 195, "Parking Violation": 172, "Nuisance On Property": 370, "Water Service": 147, "Missed Heavy Trash Pickup": 133, "Container Replacement": 127, "Street Condition": 125, "Traffic Signs": 108, "Other": 2044}, {"year": 2023, "Total": 5289, "Missed Garbage Pickup": 690, "Water Leak": 566, "Missed Recycling Pickup": 295, "Sewer Wastewater": 277, "Traffic Signal Maintenance": 166, "Parking Violation": 228, "Nuisance On Property": 236, "Water Service": 200, "Missed Heavy Trash Pickup": 143, "Container Replacement": 169, "Street Condition": 124, "Traffic Signs": 126, "Other": 2069}, {"year": 2024, "Total": 6458, "Missed Garbage Pickup": 729, "Water Leak": 610, "Missed Recycling Pickup": 303, "Sewer Wastewater": 250, "Traffic Signal Maintenance": 273, "Parking Violation": 208, "Nuisance On Property": 347, "Water Service": 234, "Missed Heavy Trash Pickup": 254, "Container Replacement": 238, "Street Condition": 132, "Traffic Signs": 147, "Other": 2733}, {"year": 2025, "Total": 6295, "Missed Garbage Pickup": 939, "Water Leak": 458, "Missed Recycling Pickup": 478, "Sewer Wastewater": 264, "Traffic Signal Maintenance": 190, "Parking Violation": 218, "Nuisance On Property": 193, "Water Service": 223, "Missed Heavy Trash Pickup": 286, "Container Replacement": 287, "Street Condition": 207, "Traffic Signs": 129, "Other": 2423}, {"year": 2026, "Total": 3164, "Missed Garbage Pickup": 436, "Water Leak": 278, "Missed Recycling Pickup": 117, "Sewer Wastewater": 149, "Traffic Signal Maintenance": 107, "Parking Violation": 98, "Nuisance On Property": 0, "Water Service": 115, "Missed Heavy Trash Pickup": 106, "Container Replacement": 156, "Street Condition": 139, "Traffic Signs": 96, "Other": 1367}], "77012": [{"year": 2021, "Total": 3020, "Missed Garbage Pickup": 347, "Water Leak": 200, "Missed Recycling Pickup": 119, "Sewer Wastewater": 250, "Traffic Signal Maintenance": 69, "Parking Violation": 40, "Nuisance On Property": 159, "Water Service": 83, "Missed Heavy Trash Pickup": 121, "Container Replacement": 50, "Street Condition": 78, "Traffic Signs": 88, "Other": 1416}, {"year": 2022, "Total": 3320, "Missed Garbage Pickup": 495, "Water Leak": 276, "Missed Recycling Pickup": 250, "Sewer Wastewater": 273, "Traffic Signal Maintenance": 94, "Parking Violation": 92, "Nuisance On Property": 163, "Water Service": 55, "Missed Heavy Trash Pickup": 90, "Container Replacement": 119, "Street Condition": 95, "Traffic Signs": 94, "Other": 1224}, {"year": 2023, "Total": 3546, "Missed Garbage Pickup": 447, "Water Leak": 371, "Missed Recycling Pickup": 299, "Sewer Wastewater": 251, "Traffic Signal Maintenance": 80, "Parking Violation": 76, "Nuisance On Property": 151, "Water Service": 220, "Missed Heavy Trash Pickup": 82, "Container Replacement": 109, "Street Condition": 96, "Traffic Signs": 65, "Other": 1299}, {"year": 2024, "Total": 3789, "Missed Garbage Pickup": 555, "Water Leak": 289, "Missed Recycling Pickup": 196, "Sewer Wastewater": 179, "Traffic Signal Maintenance": 86, "Parking Violation": 87, "Nuisance On Property": 180, "Water Service": 222, "Missed Heavy Trash Pickup": 143, "Container Replacement": 147, "Street Condition": 98, "Traffic Signs": 90, "Other": 1517}, {"year": 2025, "Total": 3854, "Missed Garbage Pickup": 606, "Water Leak": 248, "Missed Recycling Pickup": 287, "Sewer Wastewater": 216, "Traffic Signal Maintenance": 115, "Parking Violation": 99, "Nuisance On Property": 84, "Water Service": 97, "Missed Heavy Trash Pickup": 233, "Container Replacement": 165, "Street Condition": 96, "Traffic Signs": 43, "Other": 1565}, {"year": 2026, "Total": 2138, "Missed Garbage Pickup": 266, "Water Leak": 172, "Missed Recycling Pickup": 77, "Sewer Wastewater": 131, "Traffic Signal Maintenance": 63, "Parking Violation": 98, "Nuisance On Property": 0, "Water Service": 76, "Missed Heavy Trash Pickup": 62, "Container Replacement": 79, "Street Condition": 108, "Traffic Signs": 45, "Other": 961}], "77023": [{"year": 2021, "Total": 5996, "Missed Garbage Pickup": 443, "Water Leak": 495, "Missed Recycling Pickup": 360, "Sewer Wastewater": 433, "Traffic Signal Maintenance": 268, "Parking Violation": 154, "Nuisance On Property": 228, "Water Service": 168, "Missed Heavy Trash Pickup": 341, "Container Replacement": 67, "Street Condition": 140, "Traffic Signs": 141, "Other": 2758}, {"year": 2022, "Total": 6330, "Missed Garbage Pickup": 595, "Water Leak": 644, "Missed Recycling Pickup": 460, "Sewer Wastewater": 369, "Traffic Signal Maintenance": 213, "Parking Violation": 302, "Nuisance On Property": 257, "Water Service": 206, "Missed Heavy Trash Pickup": 190, "Container Replacement": 192, "Street Condition": 164, "Traffic Signs": 140, "Other": 2598}, {"year": 2023, "Total": 6842, "Missed Garbage Pickup": 726, "Water Leak": 838, "Missed Recycling Pickup": 311, "Sewer Wastewater": 371, "Traffic Signal Maintenance": 251, "Parking Violation": 287, "Nuisance On Property": 302, "Water Service": 336, "Missed Heavy Trash Pickup": 171, "Container Replacement": 192, "Street Condition": 173, "Traffic Signs": 177, "Other": 2707}, {"year": 2024, "Total": 9322, "Missed Garbage Pickup": 869, "Water Leak": 834, "Missed Recycling Pickup": 372, "Sewer Wastewater": 346, "Traffic Signal Maintenance": 376, "Parking Violation": 399, "Nuisance On Property": 486, "Water Service": 253, "Missed Heavy Trash Pickup": 438, "Container Replacement": 334, "Street Condition": 207, "Traffic Signs": 266, "Other": 4142}, {"year": 2025, "Total": 8152, "Missed Garbage Pickup": 856, "Water Leak": 743, "Missed Recycling Pickup": 840, "Sewer Wastewater": 337, "Traffic Signal Maintenance": 240, "Parking Violation": 506, "Nuisance On Property": 173, "Water Service": 210, "Missed Heavy Trash Pickup": 563, "Container Replacement": 379, "Street Condition": 151, "Traffic Signs": 157, "Other": 2997}, {"year": 2026, "Total": 4579, "Missed Garbage Pickup": 455, "Water Leak": 382, "Missed Recycling Pickup": 272, "Sewer Wastewater": 235, "Traffic Signal Maintenance": 141, "Parking Violation": 329, "Nuisance On Property": 0, "Water Service": 155, "Missed Heavy Trash Pickup": 181, "Container Replacement": 226, "Street Condition": 134, "Traffic Signs": 68, "Other": 2001}], "ALL": [{"year": 2021, "Total": 18267, "Missed Garbage Pickup": 1503, "Water Leak": 1528, "Missed Recycling Pickup": 831, "Sewer Wastewater": 1171, "Traffic Signal Maintenance": 969, "Parking Violation": 446, "Nuisance On Property": 899, "Water Service": 597, "Missed Heavy Trash Pickup": 801, "Container Replacement": 210, "Street Condition": 430, "Traffic Signs": 542, "Other": 8340}, {"year": 2022, "Total": 18922, "Missed Garbage Pickup": 2218, "Water Leak": 1845, "Missed Recycling Pickup": 1350, "Sewer Wastewater": 1048, "Traffic Signal Maintenance": 888, "Parking Violation": 825, "Nuisance On Property": 979, "Water Service": 569, "Missed Heavy Trash Pickup": 465, "Container Replacement": 489, "Street Condition": 502, "Traffic Signs": 522, "Other": 7222}, {"year": 2023, "Total": 20008, "Missed Garbage Pickup": 2138, "Water Leak": 2237, "Missed Recycling Pickup": 1150, "Sewer Wastewater": 1130, "Traffic Signal Maintenance": 810, "Parking Violation": 835, "Nuisance On Property": 923, "Water Service": 935, "Missed Heavy Trash Pickup": 450, "Container Replacement": 533, "Street Condition": 582, "Traffic Signs": 537, "Other": 7748}, {"year": 2024, "Total": 25365, "Missed Garbage Pickup": 2501, "Water Leak": 2352, "Missed Recycling Pickup": 1153, "Sewer Wastewater": 1000, "Traffic Signal Maintenance": 1237, "Parking Violation": 977, "Nuisance On Property": 1303, "Water Service": 992, "Missed Heavy Trash Pickup": 959, "Container Replacement": 829, "Street Condition": 616, "Traffic Signs": 806, "Other": 10640}, {"year": 2025, "Total": 23805, "Missed Garbage Pickup": 2736, "Water Leak": 2168, "Missed Recycling Pickup": 2042, "Sewer Wastewater": 1025, "Traffic Signal Maintenance": 874, "Parking Violation": 1160, "Nuisance On Property": 541, "Water Service": 851, "Missed Heavy Trash Pickup": 1182, "Container Replacement": 934, "Street Condition": 675, "Traffic Signs": 538, "Other": 9079}, {"year": 2026, "Total": 13045, "Missed Garbage Pickup": 1387, "Water Leak": 1175, "Missed Recycling Pickup": 559, "Sewer Wastewater": 629, "Traffic Signal Maintenance": 484, "Parking Violation": 831, "Nuisance On Property": 0, "Water Service": 545, "Missed Heavy Trash Pickup": 394, "Container Replacement": 525, "Street Condition": 509, "Traffic Signs": 333, "Other": 5674}]}, "compTypes": ["Missed Garbage Pickup", "Water Leak", "Missed Recycling Pickup", "Sewer Wastewater", "Traffic Signal Maintenance", "Parking Violation", "Nuisance On Property", "Water Service", "Missed Heavy Trash Pickup", "Container Replacement", "Street Condition", "Traffic Signs"], "byType": [{"type": "Weeds/Trash/Stagnant Water on Property", "east": 150.72, "aff": 106.02, "diff": 44.7, "ratio": 1.42, "en": 608, "an": 282}, {"type": "Nuisance On Property", "east": 56.95, "aff": 47.98, "diff": 8.96, "ratio": 1.19, "en": 4534, "an": 2048}, {"type": "Storm Debris Collection", "east": 33.74, "aff": 25.03, "diff": 8.71, "ratio": 1.35, "en": 1321, "an": 1485}, {"type": "Tree Removal", "east": 30.03, "aff": 24.92, "diff": 5.11, "ratio": 1.21, "en": 910, "an": 767}, {"type": "Traffic Signals", "east": 13.09, "aff": 8.39, "diff": 4.7, "ratio": 1.56, "en": 469, "an": 1888}, {"type": "Missed Yard Waste Pickup", "east": 6.15, "aff": 2.19, "diff": 3.96, "ratio": 2.81, "en": 471, "an": 1291}, {"type": "Tree Trim", "east": 45.31, "aff": 43.11, "diff": 2.2, "ratio": 1.05, "en": 940, "an": 1013}, {"type": "Trash Dumping or Illegal Dumpsite", "east": 16.15, "aff": 14.24, "diff": 1.91, "ratio": 1.13, "en": 2347, "an": 534}, {"type": "Missed Heavy Trash Pickup", "east": 12.95, "aff": 11.17, "diff": 1.77, "ratio": 1.16, "en": 4104, "an": 1694}, {"type": "Missed Recycling Pickup", "east": 4.38, "aff": 3.03, "diff": 1.35, "ratio": 1.45, "en": 6906, "an": 5708}, {"type": "Fire Code Complaint", "east": 4.93, "aff": 3.8, "diff": 1.13, "ratio": 1.3, "en": 474, "an": 1041}, {"type": "Drainage", "east": 5.02, "aff": 3.99, "diff": 1.02, "ratio": 1.26, "en": 1941, "an": 1403}, {"type": "Restoration Due to Utility Work", "east": 2.99, "aff": 2.61, "diff": 0.38, "ratio": 1.15, "en": 772, "an": 870}, {"type": "City Engineer", "east": 3.2, "aff": 2.89, "diff": 0.3, "ratio": 1.1, "en": 400, "an": 381}, {"type": "PW CIP Project", "east": 3.26, "aff": 2.98, "diff": 0.28, "ratio": 1.09, "en": 574, "an": 676}, {"type": "Sewer Wastewater", "east": 0.98, "aff": 0.71, "diff": 0.27, "ratio": 1.38, "en": 5931, "an": 3988}, {"type": "MultiFamily Habitability Violation", "east": 2.85, "aff": 2.63, "diff": 0.22, "ratio": 1.08, "en": 422, "an": 439}, {"type": "Building Code Violation", "east": 2.0, "aff": 1.78, "diff": 0.21, "ratio": 1.12, "en": 1903, "an": 1133}, {"type": "Street Hazard", "east": 1.04, "aff": 0.91, "diff": 0.13, "ratio": 1.14, "en": 3134, "an": 3993}, {"type": "Fire Hydrant", "east": 0.98, "aff": 0.89, "diff": 0.09, "ratio": 1.1, "en": 987, "an": 1148}, {"type": "Water/Sewer/Drainage Billing", "east": 0.73, "aff": 0.64, "diff": 0.09, "ratio": 1.14, "en": 490, "an": 840}, {"type": "Traffic Signal Maintenance", "east": 0.34, "aff": 0.28, "diff": 0.06, "ratio": 1.21, "en": 4979, "an": 8741}, {"type": "Pothole", "east": 1.13, "aff": 1.08, "diff": 0.06, "ratio": 1.05, "en": 1604, "an": 1815}, {"type": "HPW Escalation", "east": 3.06, "aff": 3.01, "diff": 0.05, "ratio": 1.02, "en": 484, "an": 580}, {"type": "Water Leak", "east": 0.98, "aff": 0.94, "diff": 0.04, "ratio": 1.05, "en": 11087, "an": 13403}, {"type": "Nuisance on Commercial Property", "east": 1.33, "aff": 1.29, "diff": 0.04, "ratio": 1.03, "en": 438, "an": 234}, {"type": "Traffic Signs", "east": 5.94, "aff": 5.92, "diff": 0.02, "ratio": 1.0, "en": 3219, "an": 3585}, {"type": "Water Main Valve", "east": 1.04, "aff": 1.03, "diff": 0.01, "ratio": 1.01, "en": 1267, "an": 1316}, {"type": "Water Meter", "east": 8.91, "aff": 8.91, "diff": 0.0, "ratio": 1.0, "en": 775, "an": 896}, {"type": "Dead Animal Collection", "east": 2.13, "aff": 2.14, "diff": -0.01, "ratio": 1.0, "en": 2191, "an": 1434}, {"type": "Missed Garbage Pickup", "east": 2.82, "aff": 2.85, "diff": -0.03, "ratio": 0.99, "en": 12278, "an": 4317}, {"type": "Water Service", "east": 0.24, "aff": 0.28, "diff": -0.04, "ratio": 0.86, "en": 4437, "an": 5298}, {"type": "Water Quality", "east": 1.06, "aff": 1.2, "diff": -0.14, "ratio": 0.88, "en": 388, "an": 698}, {"type": "Health Code", "east": 9.08, "aff": 9.24, "diff": -0.16, "ratio": 0.98, "en": 406, "an": 468}, {"type": "Street Condition", "east": 2.86, "aff": 3.03, "diff": -0.17, "ratio": 0.94, "en": 3261, "an": 3576}, {"type": "Heavy Trash Violation", "east": 16.86, "aff": 17.09, "diff": -0.22, "ratio": 0.99, "en": 1254, "an": 338}, {"type": "Parking Violation", "east": 6.03, "aff": 6.44, "diff": -0.41, "ratio": 0.94, "en": 4817, "an": 4775}, {"type": "Traffic General", "east": 7.48, "aff": 7.9, "diff": -0.41, "ratio": 0.95, "en": 200, "an": 338}, {"type": "Add a Can", "east": 8.95, "aff": 9.37, "diff": -0.42, "ratio": 0.96, "en": 1230, "an": 615}, {"type": "Container Repair", "east": 9.64, "aff": 10.18, "diff": -0.54, "ratio": 0.95, "en": 2643, "an": 1067}, {"type": "Add a Can Cancellation", "east": 10.07, "aff": 10.82, "diff": -0.75, "ratio": 0.93, "en": 386, "an": 277}, {"type": "Traffic Markings", "east": 8.89, "aff": 10.39, "diff": -1.49, "ratio": 0.86, "en": 541, "an": 947}, {"type": "Recycling Cart Repair", "east": 9.73, "aff": 11.7, "diff": -1.96, "ratio": 0.83, "en": 981, "an": 528}, {"type": "Traffic Bridge/Freeway Lighting", "east": 1.05, "aff": 4.03, "diff": -2.98, "ratio": 0.26, "en": 207, "an": 270}, {"type": "Container Problem", "east": 4.16, "aff": 7.15, "diff": -2.98, "ratio": 0.58, "en": 616, "an": 232}, {"type": "New Resident Container", "east": 6.97, "aff": 11.14, "diff": -4.17, "ratio": 0.63, "en": 1371, "an": 874}, {"type": "Meter Investigation", "east": 7.82, "aff": 12.78, "diff": -4.96, "ratio": 0.61, "en": 286, "an": 429}, {"type": "Container Replacement", "east": 7.15, "aff": 12.18, "diff": -5.04, "ratio": 0.59, "en": 3502, "an": 1465}, {"type": "Recycling Participation NEW", "east": 8.7, "aff": 16.01, "diff": -7.3, "ratio": 0.54, "en": 1329, "an": 977}, {"type": "Heavy Trash Code Violation", "east": 8.09, "aff": 20.57, "diff": -12.48, "ratio": 0.39, "en": 692, "an": 245}, {"type": "Recycling Cart Replace", "east": 9.58, "aff": 24.87, "diff": -15.29, "ratio": 0.39, "en": 867, "an": 604}, {"type": "SWM Escalation", "east": 8.88, "aff": 26.12, "diff": -17.24, "ratio": 0.34, "en": 2300, "an": 1537}], "byZip": [{"zip": "77003", "grp": "East End", "crude": 2.83, "std": 7.75, "n": 25937}, {"zip": "77011", "grp": "East End", "crude": 3.96, "std": 8.52, "n": 30628}, {"zip": "77012", "grp": "East End", "crude": 3.71, "std": 9.67, "n": 19010}, {"zip": "77023", "grp": "East End", "crude": 3.89, "std": 8.51, "n": 39881}, {"zip": "77005", "grp": "Affluent", "crude": 2.75, "std": 7.86, "n": 11910}, {"zip": "77019", "grp": "Affluent", "crude": 3.02, "std": 9.05, "n": 35412}, {"zip": "77024", "grp": "Affluent", "crude": 2.83, "std": 10.76, "n": 17764}, {"zip": "77027", "grp": "Affluent", "crude": 1.95, "std": 8.27, "n": 15510}, {"zip": "77056", "grp": "Affluent", "crude": 1.85, "std": 7.5, "n": 18160}], "headline": {"crudeEast": 3.63, "crudeAff": 2.49, "stdEast": 8.36, "stdAff": 8.26, "nEast": 115456, "nAff": 98756, "fasterEast": 23, "slowerEast": 29, "nTypes": 52}, "mix": [{"type": "Missed Garbage Pickup", "east": 10.63, "aff": 4.37, "diff": 6.26}, {"type": "Traffic Signal Maintenance", "east": 4.31, "aff": 8.85, "diff": -4.54}, {"type": "Water Leak", "east": 9.6, "aff": 13.57, "diff": -3.97}, {"type": "Nuisance On Property", "east": 3.93, "aff": 2.07, "diff": 1.85}, {"type": "Missed Heavy Trash Pickup", "east": 3.55, "aff": 1.72, "diff": 1.84}, {"type": "Container Replacement", "east": 3.03, "aff": 1.48, "diff": 1.55}, {"type": "Water Service", "east": 3.84, "aff": 5.36, "diff": -1.52}, {"type": "Traffic Signals", "east": 0.41, "aff": 1.91, "diff": -1.51}, {"type": "Trash Dumping or Illegal Dumpsite", "east": 2.03, "aff": 0.54, "diff": 1.49}, {"type": "Street Hazard", "east": 2.71, "aff": 4.04, "diff": -1.33}, {"type": "Container Repair", "east": 2.29, "aff": 1.08, "diff": 1.21}, {"type": "Sewer Wastewater", "east": 5.14, "aff": 4.04, "diff": 1.1}]};
+const YRS=[2021,2022,2023,2024,2025,2026], PART=2026;
+const C={oxide:'#B4472C',teal:'#17605E',blue:'#3C5A8A',plum:'#7A3B5C',ochre:'#C0851A',
+  slate:'#68727C',signal:'#E0A11B',ink:'#191C20',ink2:'#4C555E',rule:'#DAD6CC'};
+const T5C=[C.oxide,C.teal,C.blue,C.plum,C.ochre];
+const CMPC=[C.oxide,C.teal,C.blue,C.plum,C.ochre,'#8C5A3C','#3F7A6B','#5D4E8C','#A8563F','#2F6E8F','#7D6B3A','#93455E','#B8B2A4'];
+const NAMES={ALL:'Second Ward · Magnolia Park · Harrisburg · Eastwood',
+  '77003':'Second Ward / EaDo','77011':'Magnolia Park','77012':'Harrisburg / Manchester','77023':'Eastwood'};
+let zip='ALL', mode='pct', eq='crude';
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const txt=(x,y,s,cls,anc,extra)=>{const t=el('text',Object.assign({x,y,class:cls||'ax','text-anchor':anc||'middle'},extra||{}));t.textContent=s;return t;};
+const fmt=n=>n.toLocaleString('en-US');
+const clear=id=>{const s=document.getElementById(id);while(s.firstChild)s.removeChild(s.firstChild);return s;};
+
+function hatch(svg,id,col){
+  const d=el('defs',{}),p=el('pattern',{id,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+  p.appendChild(el('rect',{width:5,height:5,fill:'transparent'}));
+  p.appendChild(el('line',{x1:0,y1:0,x2:0,y2:5,stroke:col,'stroke-width':2.2}));
+  d.appendChild(p);svg.appendChild(d);
+}
+
+/* ---------- 01a volume ---------- */
+function volume(){
+  const s=clear('volChart'),W=380,H=300,L=46,R=8,Tp=14,B=40;
+  hatch(s,'hx',C.oxide);
+  const d=D.totals[zip], vals=YRS.map(y=>d[y]), max=Math.max(...vals)*1.12;
+  const bw=(W-L-R)/YRS.length, iw=bw*0.6;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y=Tp+(H-Tp-B)*(1-f);
+    s.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,class:f===0?'zl':'gl'}));
+    s.appendChild(txt(L-8,y+3.5,f===0?'0':fmt(Math.round(max*f)),'ax','end'));
+  });
+  YRS.forEach((y,i)=>{
+    const v=d[y],h=(H-Tp-B)*(v/max),x=L+i*bw+(bw-iw)/2,yy=H-B-h,p=y===PART;
+    const r=el('rect',{x,y:yy,width:iw,height:Math.max(h,1),
+      fill:p?'url(#hx)':C.oxide,stroke:p?C.oxide:'none','stroke-width':1.2});
+    s.appendChild(r);
+    s.appendChild(txt(x+iw/2,yy-6,fmt(v),'axb'));
+    s.appendChild(txt(x+iw/2,H-B+16,y,'axb'));
+    if(p)s.appendChild(txt(x+iw/2,H-B+29,'YTD','ax'));
+  });
+  document.getElementById('volSub').textContent=(zip==='ALL'?'All four ZIPs':zip)+', by year';
+}
+
+/* ---------- 01b trend ---------- */
+function trend(){
+  const s=clear('trendChart'),W=560,H=300,L=46,R=76,Tp=14,B=34;
+  const rows=D.top5Trend[zip], max=Math.max(...rows.flatMap(r=>D.meta.top5.map(t=>r[t])))*1.14;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y=Tp+(H-Tp-B)*(1-f);
+    s.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,class:f===0?'zl':'gl'}));
+    s.appendChild(txt(L-8,y+3.5,f===0?'0':fmt(Math.round(max*f)),'ax','end'));
+  });
+  const X=i=>L+(W-L-R)*(i/(YRS.length-1)), Y=v=>Tp+(H-Tp-B)*(1-v/max);
+  YRS.forEach((y,i)=>{
+    s.appendChild(txt(X(i),H-B+16,y,'axb'));
+    if(y===PART)s.appendChild(txt(X(i),H-B+28,'YTD','ax'));
+  });
+  s.appendChild(el('line',{x1:X(4),y1:Tp,x2:X(4),y2:H-B,stroke:C.rule,'stroke-width':1,'stroke-dasharray':'2 3'}));
+  D.meta.top5.forEach((t,k)=>{
+    const pts=rows.map((r,i)=>[X(i),Y(r[t])]);
+    const solid=pts.slice(0,5).map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
+    s.appendChild(el('path',{d:solid,fill:'none',stroke:T5C[k],'stroke-width':2.1,'stroke-linejoin':'round'}));
+    s.appendChild(el('path',{d:'M'+pts[4][0]+' '+pts[4][1]+'L'+pts[5][0]+' '+pts[5][1],
+      fill:'none',stroke:T5C[k],'stroke-width':2.1,'stroke-dasharray':'4 3',opacity:.65}));
+    pts.forEach((p,i)=>s.appendChild(el('circle',{cx:p[0],cy:p[1],r:i===5?2.4:3,
+      fill:i===5?'#F3F1EC':T5C[k],stroke:T5C[k],'stroke-width':1.6})));
+    const last=pts[5];
+    s.appendChild(txt(W-R+7,last[1]+3.5,fmt(rows[5][t]),'axb','start',{fill:T5C[k]}));
+  });
+  const lg=document.getElementById('trendLeg');lg.innerHTML='';
+  D.meta.top5.forEach((t,k)=>{
+    const d=document.createElement('div');d.className='lg';
+    d.innerHTML='<span class="sw" style="background:'+T5C[k]+'"></span>'+t;lg.appendChild(d);
+  });
+}
+
+/* ---------- 02 composition ---------- */
+function comp(){
+  const s=clear('compChart'),W=900,H=340,L=52,R=10,Tp=14,B=40;
+  const rows=D.composition[zip],types=D.compTypes.concat(['Other']);
+  const pct=mode==='pct';
+  const max=pct?100:Math.max(...rows.map(r=>r.Total))*1.06;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const y=Tp+(H-Tp-B)*(1-f);
+    s.appendChild(el('line',{x1:L,y1:y,x2:W-R,y2:y,class:f===0?'zl':'gl'}));
+    s.appendChild(txt(L-8,y+3.5,pct?Math.round(100*f)+'%':(f===0?'0':fmt(Math.round(max*f))),'ax','end'));
+  });
+  const bw=(W-L-R)/rows.length,iw=bw*0.58;
+  rows.forEach((r,i)=>{
+    const x=L+i*bw+(bw-iw)/2;let acc=0;
+    types.forEach((t,k)=>{
+      const v=r[t]||0;if(!v)return;
+      const frac=pct?v/r.Total*100:v, h=(H-Tp-B)*(frac/max), y=H-B-(H-Tp-B)*(acc/max)-h;
+      const rect=el('rect',{x,y,width:iw,height:Math.max(h,.4),fill:CMPC[k],opacity:r.year===PART?.62:1});
+      const ti=el('title',{});ti.textContent=t+' · '+fmt(v)+' ('+(v/r.Total*100).toFixed(1)+'%)';
+      rect.appendChild(ti);s.appendChild(rect);acc+=frac;
+    });
+    if(r.year===PART)s.appendChild(el('rect',{x,y:Tp,width:iw,height:H-B-Tp,fill:'none',
+      stroke:C.ink,'stroke-width':1.1,'stroke-dasharray':'3 3'}));
+    s.appendChild(txt(x+iw/2,H-B+16,r.year,'axb'));
+    s.appendChild(txt(x+iw/2,H-B+29,r.year===PART?'YTD · '+fmt(r.Total):fmt(r.Total),'ax'));
+  });
+  const lg=document.getElementById('compLeg');lg.innerHTML='';
+  types.forEach((t,k)=>{
+    const d=document.createElement('div');d.className='lg';
+    d.innerHTML='<span class="sw" style="background:'+CMPC[k]+'"></span>'+t;lg.appendChild(d);
+  });
+}
+
+/* ---------- 03 equity ---------- */
+function verdict(){
+  const h=D.headline,crude=eq==='crude';
+  const gap=crude?(h.crudeEast-h.crudeAff):(h.stdEast-h.stdAff);
+  const pctg=crude?((h.crudeEast/h.crudeAff-1)*100):((h.stdEast/h.stdAff-1)*100);
+  document.getElementById('vLab').textContent=crude
+    ?'Raw median · all case types pooled':'Like-for-like · case type held constant';
+  document.getElementById('vNum').textContent=(gap>0?'+':'')+gap.toFixed(2)+' days';
+  document.getElementById('vTxt').innerHTML=crude
+    ?'Pooled across every request, the East End waits a median <b>'+h.crudeEast+' days</b> against <b>'
+      +h.crudeAff+' days</b> in the wealthy ZIPs — about '+pctg.toFixed(0)+'% longer. It looks like a clear inequity. '
+      +'But the two areas do not file the same kinds of case, so this compares caseloads as much as service. '
+      +'Switch to like-for-like.'
+    :'Holding case type constant across '+h.nTypes+' categories, the gap all but disappears: <b>'+h.stdEast
+      +' days</b> versus <b>'+h.stdAff+' days</b>. The East End is actually resolved faster in <b>'+h.fasterEast
+      +' of '+h.nTypes+'</b> case types. The raw gap was composition — the East End files more slow-moving '
+      +'nuisance and dumping cases, the wealthy ZIPs more water leaks and signal faults that close within hours.';
+}
+function dumb(){
+  const s=clear('dumb'),W=440,H=330,L=58,R=48,Tp=8,B=30;
+  const crude=eq==='crude';
+  const rows=D.byZip.slice().sort((a,b)=>a[crude?'crude':'std']-b[crude?'crude':'std']);
+  const max=Math.max(...D.byZip.map(z=>crude?z.crude:z.std))*1.16;
+  const X=v=>L+(W-L-R)*(v/max), rh=(H-Tp-B)/rows.length;
+  [0,.25,.5,.75,1].forEach(f=>{
+    const x=X(max*f);
+    s.appendChild(el('line',{x1:x,y1:Tp,x2:x,y2:H-B,class:f===0?'zl':'gl'}));
+    s.appendChild(txt(x,H-B+15,(max*f).toFixed(f===0?0:1),'ax'));
+  });
+  s.appendChild(txt((L+W-R)/2,H-B+29,'median days to close','ax'));
+  rows.forEach((z,i)=>{
+    const y=Tp+i*rh+rh/2,v=crude?z.crude:z.std,east=z.grp==='East End',col=east?C.oxide:C.teal;
+    s.appendChild(el('line',{x1:L,y1:y,x2:X(v),y2:y,stroke:col,'stroke-width':1.4,opacity:.32}));
+    s.appendChild(el('circle',{cx:X(v),cy:y,r:6,fill:east?col:'#F3F1EC',stroke:col,'stroke-width':2}));
+    s.appendChild(txt(L-9,y+3.5,z.zip,'axb','end',{fill:col}));
+    s.appendChild(txt(X(v)+11,y+3.5,v.toFixed(2),'ax','start'));
+  });
+  document.getElementById('zipSub').textContent=crude
+    ?'Raw median days — every case type pooled':'Like-for-like median days — case type held constant';
+}
+function diverge(){
+  const s=clear('diverge'),W=440,H=330,L=150,R=44,Tp=10,B=30;
+  const sorted=D.byType.slice().sort((a,b)=>b.diff-a.diff);
+  const rows=sorted.slice(0,7).concat(sorted.slice(-7));
+  const max=Math.max(...rows.map(r=>Math.abs(r.diff)))*1.1;
+  const mid=L+(W-L-R)/2, X=v=>mid+((W-L-R)/2)*(v/max), rh=(H-Tp-B)/rows.length;
+  [-1,-.5,0,.5,1].forEach(f=>{
+    const x=X(max*f);
+    s.appendChild(el('line',{x1:x,y1:Tp,x2:x,y2:H-B,class:f===0?'zl':'gl'}));
+    s.appendChild(txt(x,H-B+15,(f>0?'+':'')+(max*f).toFixed(0),'ax'));
+  });
+  s.appendChild(txt(mid,H-B+29,'days slower in East End →','ax'));
+  rows.forEach((r,i)=>{
+    const y=Tp+i*rh+rh/2,h=Math.min(rh*0.62,13),slow=r.diff>0;
+    const x0=slow?mid:X(r.diff), w=Math.abs(X(r.diff)-mid);
+    s.appendChild(el('rect',{x:x0,y:y-h/2,width:Math.max(w,1),height:h,fill:slow?C.oxide:C.teal,opacity:.88}));
+    const lab=r.type.length>26?r.type.slice(0,25)+'…':r.type;
+    const t=txt(L-8,y+3.5,lab,'ax','end');
+    const ti=el('title',{});ti.textContent=r.type+' · East End '+r.east+'d, affluent '+r.aff+'d';
+    t.appendChild(ti);s.appendChild(t);
+    s.appendChild(txt(slow?X(r.diff)+6:X(r.diff)-6,y+3.5,(slow?'+':'')+r.diff.toFixed(1),'ax',slow?'start':'end',
+      {fill:slow?C.oxide:C.teal}));
+  });
+}
+function table(){
+  const tb=document.querySelector('#typeTable tbody');tb.innerHTML='';
+  D.byType.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.type+'</td><td>'+r.east.toFixed(2)+'</td><td>'+r.aff.toFixed(2)
+      +'</td><td class="'+(r.diff>0?'pos':'neg')+'">'+(r.diff>0?'+':'')+r.diff.toFixed(2)
+      +'</td><td class="'+(r.diff>0?'pos':'neg')+'">'+(r.ratio?r.ratio.toFixed(2)+'×':'—')
+      +'</td><td>'+fmt(r.en+r.an)+'</td>';
+    tb.appendChild(tr);
+  });
+}
+
+function drawZip(){volume();trend();comp();document.getElementById('zipName').textContent=NAMES[zip];}
+function drawEq(){verdict();dumb();diverge();}
+
+document.querySelectorAll('#ee button.zip').forEach(b=>b.addEventListener('click',()=>{
+  zip=b.dataset.zip;
+  document.querySelectorAll('#ee button.zip').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  drawZip();
+}));
+document.querySelectorAll('#modeTog button').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('#modeTog button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  comp();
+}));
+document.querySelectorAll('#eqTog button').forEach(b=>b.addEventListener('click',()=>{
+  eq=b.dataset.eq;
+  document.querySelectorAll('#eqTog button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  drawEq();
+}));
+
+document.getElementById('recCount').textContent=fmt(D.headline.nEast+D.headline.nAff);
+drawZip();drawEq();table();
+})();
+</script>
